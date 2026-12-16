@@ -5,3 +5,5 @@ function Signup(params) {
         </div>
     
 }
+
+export default Signup
