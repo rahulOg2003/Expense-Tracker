@@ -1,6 +1,7 @@
 import FormField from '../components/FormField'
 import {useState} from 'react'
 import {validateSignup} from '../utils/validateSignup'
+import {Link} from 'react-router-dom'
 
 function Signup() {
     
@@ -27,7 +28,7 @@ function Signup() {
 
         
     }
-    return <div className="flex min-h-screen flex-col items-center justify-center bg-teal-100 px-4 py-10">
+    return <div className="flex flex-1 flex-col items-center justify-center bg-teal-100 px-4 py-10">
         
         <h1 className="text-3xl font-bold text-slate-900">SignUp</h1>
         <p className="mt-2 text-slate-600">Sign up to continue</p>
@@ -46,6 +47,12 @@ function Signup() {
         >
             Signup
         </button>
+        <Link
+                    to='/login'
+                    className="block text-center text-sm font-medium text-teal-700 hover:text-teal-800 hover:underline"
+                >
+                   Already have an account? Log in
+                </Link>
         </form>
        
 

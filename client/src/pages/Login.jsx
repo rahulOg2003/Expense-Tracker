@@ -5,6 +5,7 @@ import {validateLogin} from '../utils/validateLogin'
 
 
 
+
 function Login() {
     const [form,setForm] = useState({
         email:"",
@@ -28,7 +29,7 @@ function Login() {
         <form
             onSubmit={handleSubmit}
             noValidate
-            className="flex min-h-screen items-center justify-center bg-teal-100 px-4 py-10"
+            className="flex flex-1 items-center justify-center bg-teal-100 px-4 py-10"
         >
             <div className="w-full max-w-md space-y-5 rounded-2xl bg-white p-6 shadow-lg sm:p-8">
 
