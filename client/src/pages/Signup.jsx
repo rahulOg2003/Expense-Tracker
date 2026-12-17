@@ -27,16 +27,25 @@ function Signup() {
 
         
     }
-    return <div>
+    return <div className="flex min-h-screen flex-col items-center justify-center bg-teal-100 px-4 py-10">
         
-        <h1>SignUp</h1>
-        <p>Sign up to continue</p>
-        <form onSubmit={handleSubmit} noValidate>
+        <h1 className="text-3xl font-bold text-slate-900">SignUp</h1>
+        <p className="mt-2 text-slate-600">Sign up to continue</p>
+        <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="mt-8 w-full max-w-md space-y-5 rounded-2xl bg-white p-6 shadow-lg sm:p-8"
+        >
         <FormField field ={"Name"} type={"text"} value={form.name} name={'name'} onInput={handleChange} error={errors.name}/>
         <FormField field ={"Email"} type={"email"} value={form.email} name={'email'} onInput={handleChange} error={errors.email}/>
         <FormField field ={"Password"} type={"password"} value={form.password} name={'password'} onInput={handleChange} error={errors.password}/>
         <FormField field ={"Confirm Password"} type={"password"} value={form.confirmPassword} name={'confirmPassword'} onInput={handleChange} error={errors.confirmPassword}/>
-        <button type='submit'>Signup</button>
+        <button
+            type='submit'
+            className="w-full cursor-pointer rounded-lg bg-teal-700 py-3 font-semibold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+        >
+            Signup
+        </button>
         </form>
        
 

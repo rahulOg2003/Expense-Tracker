@@ -9,11 +9,11 @@ export function validateSignup(form) {
     if(form.email.trim()===''){
         errors.email = "Email is required"
     }else if (!emailPattern.test(form.email)) {
-    errors.email = 'Enter a valid email'
+        errors.email = 'Enter a valid email'
     }
 
     if(form.password.length<8){
-        errors.password = 'Password must be at least 8 characters'
+        errors.password = 'Password must be atleast 8 characters'
 
 
     }
