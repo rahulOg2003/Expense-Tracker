@@ -34,6 +34,7 @@ function Signup() {
         setServerError("")
         try {
             await signup(form)
+            
             navigate("/login")
         } catch (err) {
             setServerError(err.message)
