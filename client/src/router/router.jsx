@@ -4,6 +4,7 @@ import Login from '../pages/Login'
 import AuthLayout from '../components/AuthLayout'
 import Home from '../pages/Home'
 import AppLayout from '../components/AppLayout'
+import AddExpense from '../pages/AddExpense'
 
 const router = createBrowserRouter([
     { element:<AuthLayout/>,
@@ -16,7 +17,8 @@ const router = createBrowserRouter([
         path:'/' , element:<AppLayout/>,
 
         children:[
-            {index:true , element:<Home/>}
+            {index:true , element:<Home/>},
+            {path:'addexpense' , element:<AddExpense/>}
         ]
     }
     
