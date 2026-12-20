@@ -3,6 +3,7 @@ import Signup from '../pages/Signup'
 import Login from '../pages/Login'
 import AuthLayout from '../components/AuthLayout'
 import Home from '../pages/Home'
+import AppLayout from '../components/AppLayout'
 
 const router = createBrowserRouter([
     { element:<AuthLayout/>,
@@ -11,7 +12,14 @@ const router = createBrowserRouter([
             {path:'/login',element:<Login/>}
         ]
     },
-    {path:'/' , element:<Home/>}
+    {
+        path:'/' , element:<AppLayout/>,
+
+        children:[
+            {index:true , element:<Home/>}
+        ]
+    }
+    
     
 
 ])
