@@ -1,7 +1,9 @@
 import FormField from '../components/FormField'
 import {useState} from 'react'
 import {validateSignup} from '../utils/validateSignup'
-import {Link} from 'react-router-dom'
+import {Link,useNavigate} from 'react-router-dom'
+import {signup} from '../api/auth'
+
 
 function Signup() {
     
@@ -12,6 +14,9 @@ function Signup() {
         confirmPassword:""
     })
     const[errors,setError] = useState({})
+    const[loading,setLoading] = useState(false)
+    const[serverError,setServerError] = useState("")
+    const navigate = useNavigate()
 
     function handleChange(e) {
         
@@ -19,10 +24,26 @@ function Signup() {
 
         
     }
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault()
         const results = validateSignup(form)
         setError(results)
+
+        if (Object.keys(results).length === 0) {
+        setLoading(true)
+        setServerError("")
+        try {
+            await signup(form)
+            
+            navigate("/login")
+        } catch (err) {
+            setServerError(err.message)
+        } finally {
+            setLoading(false)
+        }
+    }
+
+        
         
 
 
@@ -43,16 +64,20 @@ function Signup() {
         <FormField field ={"Confirm Password"} type={"password"} value={form.confirmPassword} name={'confirmPassword'} onInput={handleChange} error={errors.confirmPassword}/>
         <button
             type='submit'
+            disabled={loading}
             className="w-full cursor-pointer rounded-lg bg-teal-700 py-3 font-semibold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
         >
-            Signup
+            {loading ? "Creating account..." : "Signup"}
         </button>
+        {serverError && <p role="alert" className="text-center text-sm text-red-600">{serverError}</p>}
         <Link
                     to='/login'
                     className="block text-center text-sm font-medium text-teal-700 hover:text-teal-800 hover:underline"
                 >
                    Already have an account? Log in
                 </Link>
+
+        
         </form>
        
 
