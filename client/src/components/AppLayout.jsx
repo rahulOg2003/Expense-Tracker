@@ -1,4 +1,4 @@
-import {useNavigate,Outlet,Navigate,Link} from 'react-router-dom'
+import {useNavigate,Outlet,Navigate} from 'react-router-dom'
 
 function AppLayout() {
     const currentdata = localStorage.getItem("currentUser")
@@ -29,12 +29,7 @@ function AppLayout() {
                 >
                     Logout
                 </button>
-                <Link
-                    to="/addexpense"
-                    className="shrink-0 whitespace-nowrap rounded-lg bg-teal-50 px-2.5 py-2 text-sm font-semibold text-teal-800 ring-1 ring-teal-700 hover:bg-teal-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 sm:px-4"
-                >
-                    Add expense
-                </Link>
+               
             </header>
 
             <main className="flex flex-1 flex-col px-4 py-6 sm:px-8 sm:py-8">
