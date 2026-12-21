@@ -40,3 +40,23 @@ export function getExpenses() {
         }, 1000)
     })
 }
+
+export function deleteExpense(id) {
+    return new Promise((resolve, reject) =>{
+        setTimeout(()=>{
+        const saved = localStorage.getItem('expenses')
+        const all = saved ? JSON.parse(saved) : []
+        if(!all.some((item)=>item.id===id)){
+            reject(new Error("Expense not found"))
+                return
+        }
+        const newlist = all.filter((item)=>item.id!==id)
+        localStorage.setItem('expenses', JSON.stringify(newlist))
+        resolve(id)
+
+
+    },1000)
+    })
+    
+    
+}

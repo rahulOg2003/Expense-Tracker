@@ -1,5 +1,6 @@
 import {useState,useEffect} from 'react'
 import {getExpenses} from '../api/expenses'
+import {deleteExpense} from '../api/expenses'
 import{Link} from 'react-router-dom'
 function Home() {
     const currentdata = localStorage.getItem("currentUser")
@@ -8,6 +9,21 @@ function Home() {
     const[expenses,setExpenses] = useState([])
     const[loading,setLoading] = useState(true)
     const[error,setError] = useState('')
+
+    async function handleDelete(id) {
+
+        const ok = window.confirm("Delete this expense?")
+        if (!ok) {
+            return
+        }
+        try{
+            await deleteExpense(id)
+           setExpenses(expenses.filter((item) => item.id !== id))
+        }catch(e){
+            setError(e.message)
+        }
+        
+    }
 
     useEffect(()=>{
         async function loadExpenses() {
@@ -94,6 +110,15 @@ function Home() {
                                 {expense.note}
                             </p>
                         )}
+
+                        <button
+                            type="button"
+                            aria-label={`Delete ${expense.title}`}
+                            onClick={()=>{handleDelete(expense.id)}}
+                            className="col-span-2 justify-self-end rounded-full border border-red-200 bg-red-50 px-4 py-1.5 text-sm font-semibold text-red-600 transition hover:border-red-500 hover:bg-red-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 active:scale-95"
+                        >
+                            Delete
+                        </button>
                     </div>
                 ))
             )}
