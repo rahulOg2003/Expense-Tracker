@@ -5,6 +5,7 @@ import AuthLayout from '../components/AuthLayout'
 import Home from '../pages/Home'
 import AppLayout from '../components/AppLayout'
 import AddExpense from '../pages/AddExpense'
+import EditExpense from '../pages/EditExpense'
 
 const router = createBrowserRouter([
     { element:<AuthLayout/>,
@@ -18,7 +19,8 @@ const router = createBrowserRouter([
 
         children:[
             {index:true , element:<Home/>},
-            {path:'addexpense' , element:<AddExpense/>}
+            {path:'addexpense' , element:<AddExpense/>},
+            {path:'edit/:id', element:<EditExpense/>}
         ]
     }
     
