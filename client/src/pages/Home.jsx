@@ -111,11 +111,19 @@ function Home() {
                             </p>
                         )}
 
+                        <Link
+                            to={`/edit/${expense.id}`}
+                            aria-label={`Edit ${expense.title}`}
+                            className="justify-self-end rounded-full border border-teal-200 bg-teal-50 px-4 py-1.5 text-sm font-semibold text-teal-700 transition hover:border-teal-600 hover:bg-teal-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 active:scale-95"
+                        >
+                            Edit
+                        </Link>
+
                         <button
                             type="button"
                             aria-label={`Delete ${expense.title}`}
                             onClick={()=>{handleDelete(expense.id)}}
-                            className="col-span-2 justify-self-end rounded-full border border-red-200 bg-red-50 px-4 py-1.5 text-sm font-semibold text-red-600 transition hover:border-red-500 hover:bg-red-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 active:scale-95"
+                            className="justify-self-end rounded-full border border-red-200 bg-red-50 px-4 py-1.5 text-sm font-semibold text-red-600 transition hover:border-red-500 hover:bg-red-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 active:scale-95"
                         >
                             Delete
                         </button>
