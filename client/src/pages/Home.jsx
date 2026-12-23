@@ -57,6 +57,9 @@ function Home() {
 
     const visibleExpenses = expenses.filter((expense)=>(month==='' || expense.date.startsWith(month)) && (category==='' || expense.category===category))
 
+    const total = visibleExpenses.reduce((sum,item)=>sum + item.amount,0)
+    
+
     return(
         <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             <h1 className="bg-linear-to-r from-teal-900 to-emerald-600 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:col-span-full sm:text-4xl">
@@ -73,6 +76,14 @@ function Home() {
             >
                 Add expense
             </Link>
+
+            <div className="empty:hidden sm:col-span-full">
+                {visibleExpenses.length > 0 && (
+                    <p className="inline-flex items-center gap-2 rounded-2xl border border-white/60 bg-white/80 px-5 py-3 text-base font-semibold tracking-wide text-teal-900 shadow-lg shadow-teal-900/10 ring-1 ring-teal-900/5 backdrop-blur-sm tabular-nums sm:text-lg">
+                        Total:{total}
+                    </p>
+                )}
+            </div>
             
             <div className="grid grid-cols-1 items-end gap-4 rounded-3xl border border-white/60 bg-white/80 p-4 shadow-xl shadow-teal-900/10 backdrop-blur-sm sm:col-span-full sm:grid-cols-[1fr_1fr_auto] sm:p-5">
                 <label className="block text-sm font-semibold tracking-wide text-teal-900">
