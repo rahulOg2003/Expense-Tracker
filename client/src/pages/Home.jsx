@@ -9,6 +9,8 @@ function Home() {
     const[expenses,setExpenses] = useState([])
     const[loading,setLoading] = useState(true)
     const[error,setError] = useState('')
+    const[month,setMonth]=useState('')
+    const[category,setCategory] = useState('')
 
     async function handleDelete(id) {
 
@@ -53,6 +55,8 @@ function Home() {
         )
     }
 
+    const visibleExpenses = expenses.filter((expense)=>(month==='' || expense.date.startsWith(month)) && (category==='' || expense.category===category))
+
     return(
         <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             <h1 className="bg-linear-to-r from-teal-900 to-emerald-600 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:col-span-full sm:text-4xl">
@@ -69,6 +73,45 @@ function Home() {
             >
                 Add expense
             </Link>
+            
+            <div className="grid grid-cols-1 items-end gap-4 rounded-3xl border border-white/60 bg-white/80 p-4 shadow-xl shadow-teal-900/10 backdrop-blur-sm sm:col-span-full sm:grid-cols-[1fr_1fr_auto] sm:p-5">
+                <label className="block text-sm font-semibold tracking-wide text-teal-900">
+                    Month
+                    <input
+                        className="mt-2 block w-full cursor-pointer rounded-xl border border-teal-300 bg-teal-50/50 px-4 py-2.5 text-base font-normal tracking-normal text-slate-900 shadow-sm shadow-teal-900/5 outline-none transition hover:border-teal-400 focus:border-teal-600 focus:bg-white focus:ring-4 focus:ring-teal-200/60"
+                        type="month"
+                        value={month}
+                        onChange={(e) => setMonth(e.target.value)}
+                    />
+                </label>
+
+                <label className="block text-sm font-semibold tracking-wide text-teal-900">
+                    Category
+                    <select
+                        className="mt-2 block w-full cursor-pointer rounded-xl border border-teal-300 bg-teal-50/50 px-4 py-2.5 text-base font-normal tracking-normal text-slate-900 shadow-sm shadow-teal-900/5 outline-none transition hover:border-teal-400 focus:border-teal-600 focus:bg-white focus:ring-4 focus:ring-teal-200/60"
+                        value={category}
+                        onChange={(e) => setCategory(e.target.value)}
+                    >
+                        <option value="">All categories</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </label>
+
+                <button
+                    className="rounded-full border border-teal-200 bg-teal-50 px-5 py-2.5 text-sm font-semibold text-teal-700 transition hover:border-teal-600 hover:bg-teal-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 active:scale-95 sm:text-base"
+                    type="button"
+                    onClick={() => {
+                        setMonth("")
+                        setCategory("")
+                    }}
+                >
+                    Clear filters
+                </button>
+            </div>
 
             {error && (
                 <p
@@ -83,8 +126,8 @@ function Home() {
                 <p className="rounded-2xl border-2 border-dashed border-teal-300 bg-white/70 px-4 py-12 text-center text-base font-medium text-teal-900/70 sm:col-span-full">
                     No expenses yet. Add your first one
                 </p>
-            ) : (
-                expenses.map((expense) => (
+            ) : (visibleExpenses.length === 0 ? <p className="rounded-2xl border-2 border-dashed border-teal-300 bg-white/70 px-4 py-12 text-center text-base font-medium text-teal-900/70 sm:col-span-full">No expenses match these filters</p> : 
+                visibleExpenses.map((expense) => (
                     <div
                         key={expense.id}
                         className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3 rounded-2xl border-l-4 border-teal-600 bg-white p-4 shadow-md ring-1 ring-teal-900/5 transition hover:-translate-y-1 hover:shadow-xl sm:p-5"
