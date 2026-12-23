@@ -80,7 +80,7 @@ function Home() {
             <div className="empty:hidden sm:col-span-full">
                 {visibleExpenses.length > 0 && (
                     <p className="inline-flex items-center gap-2 rounded-2xl border border-white/60 bg-white/80 px-5 py-3 text-base font-semibold tracking-wide text-teal-900 shadow-lg shadow-teal-900/10 ring-1 ring-teal-900/5 backdrop-blur-sm tabular-nums sm:text-lg">
-                        Total:{total}
+                        Total:₹{total}
                     </p>
                 )}
             </div>
