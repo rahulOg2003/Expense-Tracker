@@ -1,4 +1,4 @@
-import {useState,useEffect} from 'react'
+import {useState,useEffect,useRef} from 'react'
 import {getExpenses} from '../api/expenses'
 import {deleteExpense} from '../api/expenses'
 import{Link} from 'react-router-dom'
@@ -14,6 +14,8 @@ function Home() {
     const[category,setCategory] = useState('')
     const[text,setText] = useState('')
 
+    const inputRef = useRef(null)
+
     async function handleDelete(id) {
 
         const ok = window.confirm("Delete this expense?")
@@ -22,7 +24,7 @@ function Home() {
         }
         try{
             await deleteExpense(id)
-           setExpenses(expenses.filter((item) => item.id !== id))
+           setExpenses(prev=>prev.filter((item) => item.id !== id))
         }catch(e){
             setError(e.message)
         }
@@ -48,6 +50,33 @@ function Home() {
 
 
     },[])
+
+
+    useEffect(()=>{
+        function handleKey(e) {
+            
+            if(e.key==='Escape'){
+                setMonth("")
+                setCategory("")
+                setText('')
+
+            }
+
+            
+        }
+        window.addEventListener('keydown', handleKey)
+
+        return () => {
+            window.removeEventListener('keydown',handleKey)
+        }
+
+    },[])
+
+    useEffect(()=>{
+       
+            inputRef.current?.focus()
+        
+    },[loading])
 
     if(loading){
         return (
@@ -99,6 +128,8 @@ function Home() {
                 value={text}
                 onChange={(e)=>setText(e.target.value)}
                 placeholder='Search your expenses'
+                ref={inputRef}
+                aria-label="Search expenses"
             />
 
             <div className="row-start-6 empty:hidden sm:col-span-full sm:row-start-5">
