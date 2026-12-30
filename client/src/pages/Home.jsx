@@ -1,58 +1,22 @@
 import {useState,useEffect,useRef} from 'react'
-import {getExpenses} from '../api/expenses'
-import {deleteExpense} from '../api/expenses'
+import {useExpenses} from '../hooks/useExpenses'
 import{Link} from 'react-router-dom'
 import ExpenseCard from '../components/ExpenseCard'
 import {useAuth} from '../context/AuthContext'
 function Home() {
 
     const { currentUser } = useAuth()
+    const{expenses,loading,error,handleDelete} = useExpenses()
     
 
-    const[expenses,setExpenses] = useState([])
-    const[loading,setLoading] = useState(true)
-    const[error,setError] = useState('')
+    
     const[month,setMonth]=useState('')
     const[category,setCategory] = useState('')
     const[text,setText] = useState('')
 
     const inputRef = useRef(null)
 
-    async function handleDelete(id) {
-
-        const ok = window.confirm("Delete this expense?")
-        if (!ok) {
-            return
-        }
-        try{
-            await deleteExpense(id)
-           setExpenses(prev=>prev.filter((item) => item.id !== id))
-        }catch(e){
-            setError(e.message)
-        }
-        
-    }
-
-    useEffect(()=>{
-        async function loadExpenses() {
-            try{
-                const data = await getExpenses()
-                setExpenses(data)
-                
-            }catch(e){
-                setError(e.message)
-            }finally{
-                setLoading(false)
-            }
-             
-        }
-
-        loadExpenses()
-       
-
-
-    },[])
-
+    
 
     useEffect(()=>{
         function handleKey(e) {
