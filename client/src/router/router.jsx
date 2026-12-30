@@ -7,6 +7,7 @@ import AppLayout from '../components/AppLayout'
 import AddExpense from '../pages/AddExpense'
 import EditExpense from '../pages/EditExpense'
 
+
 const router = createBrowserRouter([
     { element:<AuthLayout/>,
         children:[

@@ -3,9 +3,11 @@ import {getExpenses} from '../api/expenses'
 import {deleteExpense} from '../api/expenses'
 import{Link} from 'react-router-dom'
 import ExpenseCard from '../components/ExpenseCard'
+import {useAuth} from '../context/AuthContext'
 function Home() {
-    const currentdata = localStorage.getItem("currentUser")
-    const currentUser = JSON.parse(currentdata)
+
+    const { currentUser } = useAuth()
+    
 
     const[expenses,setExpenses] = useState([])
     const[loading,setLoading] = useState(true)

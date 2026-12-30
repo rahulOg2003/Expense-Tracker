@@ -3,6 +3,7 @@ import {Link,useNavigate} from 'react-router-dom'
 import {useState} from 'react'
 import {validateLogin} from '../utils/validateLogin'
 import {login} from '../api/auth'
+import {useAuth} from '../context/AuthContext'
 
 
 
@@ -12,6 +13,7 @@ function Login() {
         email:"",
         password:""
     })
+    const { login: saveUser } = useAuth()
     const[errors,setError] = useState({})
     const[loading,setLoading] = useState(false)
     const[serverError,setServerError] = useState("")
@@ -31,7 +33,7 @@ function Login() {
                 setServerError("")
                 try {
                     const user = await login(form)
-                    localStorage.setItem("currentUser", JSON.stringify(user))
+                    saveUser(user)
                     navigate("/")
                 } catch (err) {
                     setServerError(err.message)

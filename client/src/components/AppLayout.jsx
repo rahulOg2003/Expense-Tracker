@@ -1,16 +1,18 @@
 import {useNavigate,Outlet,Navigate} from 'react-router-dom'
+import {useAuth} from '../context/AuthContext'
+
 
 function AppLayout() {
-    const currentdata = localStorage.getItem("currentUser")
-    const currentUser = JSON.parse(currentdata)
+    
     const navigate = useNavigate()
+    const { currentUser,logout } = useAuth()
 
     if(!currentUser){
         return <Navigate to='/login' />
     }
 
     function handleLogout() {
-        localStorage.removeItem('currentUser')
+        logout()
         navigate('/login')
     }
     return(
