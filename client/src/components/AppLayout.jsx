@@ -1,5 +1,6 @@
 import {useNavigate,Outlet,Navigate} from 'react-router-dom'
 import {useAuth} from '../context/AuthContext'
+import { Suspense } from 'react'
 
 
 function AppLayout() {
@@ -35,7 +36,10 @@ function AppLayout() {
             </header>
 
             <main className="flex flex-1 flex-col px-4 py-6 sm:px-8 sm:py-8">
+                <Suspense fallback={<p>Loading...</p>}>
                 <Outlet/>
+                </Suspense>
+                
             </main>
         </div>
     )
