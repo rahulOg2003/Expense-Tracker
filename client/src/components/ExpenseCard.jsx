@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
+import {memo} from 'react'
 function ExpenseCard({id,title,amount,category,date,note,onDel}) {
+    console.log("card", title)
     return(
         <div
                         
@@ -38,7 +40,7 @@ function ExpenseCard({id,title,amount,category,date,note,onDel}) {
                         <button
                             type="button"
                             aria-label={`Delete ${title}`}
-                            onClick={onDel}
+                            onClick={()=>{onDel(id)}}
                             className="justify-self-end rounded-full border border-red-200 bg-red-50 px-4 py-1.5 text-sm font-semibold text-red-600 transition hover:border-red-500 hover:bg-red-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 active:scale-95"
                         >
                             Delete
@@ -48,4 +50,4 @@ function ExpenseCard({id,title,amount,category,date,note,onDel}) {
     
 }
 
-export default ExpenseCard
+export default memo (ExpenseCard)

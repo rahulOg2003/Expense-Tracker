@@ -3,6 +3,7 @@ import{createContext,useState,useContext} from 'react'
 export const AuthContext = createContext(null)
 
 function AuthProvider({children}) { 
+    
     const[currentUser,setCurrentUser] = useState(()=>{
         const currentdata = localStorage.getItem("currentUser")
         return JSON.parse(currentdata)

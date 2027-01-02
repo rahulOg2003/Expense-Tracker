@@ -1,4 +1,4 @@
-import {useState,useEffect} from 'react'
+import {useState,useEffect,useCallback} from 'react'
 import {getExpenses} from '../api/expenses'
 import {deleteExpense} from '../api/expenses'
 
@@ -28,7 +28,7 @@ export function useExpenses() {
     
         },[])
 
-        async function handleDelete(id) {
+        const  handleDelete = useCallback(async (id)=> {
 
         const ok = window.confirm("Delete this expense?")
         if (!ok) {
@@ -41,7 +41,7 @@ export function useExpenses() {
             setError(e.message)
         }
         
-    }
+    },[])
 
     return(
         {expenses,loading,error,handleDelete}

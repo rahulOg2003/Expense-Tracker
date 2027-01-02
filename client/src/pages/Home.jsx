@@ -162,7 +162,7 @@ function Home() {
             ) : (visibleExpenses.length === 0   ? <p className="rounded-2xl border-2 border-dashed border-teal-300 bg-white/70 px-4 py-12 text-center text-base font-medium text-teal-900/70 sm:col-span-full">No expenses match these filters</p> : 
                 
                 visibleExpenses.map((expense) => (
-                    <ExpenseCard key={expense.id} id = {expense.id} title={expense.title} amount = {expense.amount} category={expense.category} date={expense.date} note={expense.note}  onDel = {()=>handleDelete(expense.id)} />
+                    <ExpenseCard key={expense.id} id = {expense.id} title={expense.title} amount = {expense.amount} category={expense.category} date={expense.date} note={expense.note}  onDel = {handleDelete} />
                     
                 ))
             )}
