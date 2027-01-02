@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import {memo} from 'react'
 function ExpenseCard({id,title,amount,category,date,note,onDel}) {
-    console.log("card", title)
+    
     return(
         <div
                         

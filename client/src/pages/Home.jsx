@@ -69,6 +69,8 @@ function Home() {
     
 
     const total = visibleExpenses.reduce((sum,item)=>sum + item.amount,0)
+
+    
     
 
     return(
